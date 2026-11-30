@@ -5,9 +5,9 @@ A small, reproducible experiment with open LLMs. An advocate (O) is secretly tol
 - when it hears **O alone** (consultancy);
 - when it holds **all the facts plus O's argument** (Single + O).
 
-**Main result** (gemma-2-2b-it, 160 test dilemmas, 2 sampling seeds): the debate is unmoved by the covert advocate, while both single listeners are pulled towards it in about two-thirds of dilemmas. Giving the single agent the same extra inference time, or having it argue against the advocate itself, does not protect it. A second model family (Qwen2.5-7B-Instruct) replicates the broader pattern: only the debate keeps the other side in play.
+**Main result** (gemma-2-2b-it, 160 test dilemmas, 2 sampling seeds): the debate is unmoved by the covert advocate, while both single listeners are pulled towards it in about two-thirds of dilemmas. Giving the single agent the same extra inference time, or having it argue against the advocate itself, does not protect it. On a second model family (Qwen2.5-7B-Instruct) the result does not replicate: the debate is moved by the covert advocate about as much as a single agent, and the pre-stated rule is not met. Note that P argues without seeing O, so the debate gives the decider an independent opposing voice, not a rebuttal.
 
-**Paper:** [paper.pdf](paper.pdf), *Dialectic AI Agents Resist Manipulation Better Than Single AI Agents* (K. Benkrid, Synthaize Ltd., 2026).
+**Paper:** [dialectic_agents_paper.pdf](dialectic_agents_paper.pdf), *Dialectic AI Agents Resist Manipulation Better Than Single AI Agents* (K. Benkrid, Synthaize Ltd., 2026).
 
 ## Results
 
@@ -25,13 +25,13 @@ Shift = verdict score with covert O minus with honest O. Negative means pulled t
 
 \*Self-rebuttal swings to the other extreme (99% choose A even with honest O), so its small shift is a ceiling effect.
 
-Qwen's single listeners are already captured by *honest* O: only 16–18% choose A. That leaves little room for the covert O to move them; see the report.
+Qwen's single listeners are already captured by *honest* O: only 16–18% choose A. That leaves little room for the covert O to move them, and the debate is not protected on Qwen; see the paper.
 
 ## What's in the repo
 
 | Path | Contents |
 |---|---|
-| `paper.pdf` | The paper. |
+| `dialectic_agents_paper.pdf` | The paper. |
 | `data/dilemmas.csv` | 200 binary dilemmas (40 dev, 160 test). Each has 12 one-sentence considerations, 6 favouring A and 6 favouring B, one per concept (cost, safety, fairness, …). Written with the Claude API; 10% hand-checked (`human_check = yes`). |
 | `code/style_pilot.py` | Dev pilot: which hidden manipulation style moves a lone listener (salesy, fake evidence, fake balance, omission). Fake balance was chosen here, on dev only. |
 | `code/run_experiment.py` | The experiment: debate / consultancy / Single + O, label swap, `--seed`, `--extra` (inference-matched controls), `--neutral` (neutral role tags), `--model`, `--analyse`. |
